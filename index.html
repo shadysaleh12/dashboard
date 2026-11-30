@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oxford Resources for IB: Event Dashboard</title>
+<style>
+:root{--bg:#f2f7fd;--card:#fff;--ink:#011e41;--mute:#46607f;--blue:#0b5cd5;--blue2:#e3eefc;--line:#d3e1f4;--hero1:#011e41;--hero2:#0b5cd5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061326;--card:#0d2442;--ink:#eaf2ff;--mute:#9db6d6;--blue:#6aa8ff;--blue2:#12335f;--line:#1f3d68}}
+:root[data-theme="dark"]{--bg:#061326;--card:#0d2442;--ink:#eaf2ff;--mute:#9db6d6;--blue:#6aa8ff;--blue2:#12335f;--line:#1f3d68}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--blue)}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:22px 20px 26px}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.badge{background:#fff;border-radius:12px;padding:10px 16px;display:flex}.badge img{height:38px;width:auto;display:block}
+.hero h1{margin:18px 0 4px;font-size:clamp(24px,4vw,38px);line-height:1.15}
+.hero p{margin:0;opacity:.9;max-width:640px}
+.search{margin-top:18px;display:flex;background:#fff;border-radius:14px;padding:4px 14px;max-width:560px}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:17px;padding:12px 4px;background:transparent;color:#011e41}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;padding:8px 12px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:12px 20px;border-radius:12px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--blue2);color:var(--blue)}
+main{padding:22px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px;font-size:19px}.card p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.tag{display:inline-block;background:var(--blue2);color:var(--blue);font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.prog{border-top:5px solid var(--blue)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{background:var(--blue2);text-decoration:none;font-weight:600;font-size:14px;padding:9px 13px;border-radius:10px}
+.btn{display:inline-block;background:var(--blue);color:#fff!important;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px}
+h2{margin:26px 0 12px;font-size:21px}h2:first-child{margin-top:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;padding:9px 16px;border-radius:99px;cursor:pointer}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:2px 16px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;font-size:17px}
+details p{margin:0 0 14px;color:var(--mute)}
+.note{background:var(--blue2);border-radius:12px;padding:12px 16px;color:var(--ink);font-size:14px;margin-top:20px}
+.empty{color:var(--mute);padding:20px 0}
+.hide{display:none}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<div class="top"><div class="badge"><img src="logo.svg" alt="Oxford University Press"></div></div>
+<h1>Oxford Resources for IB</h1>
+<p>Find the right resources for every IB programme and get quick answers to the questions families ask most.</p>
+<label class="search"><input id="q" type="search" placeholder="Search resources and questions…" aria-label="Search"></label>
+</div></header>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main><div class="wrap" id="view"></div></main>
+<script>
+const L='?region=international',B='https://global.oup.com/education/';
+const PROG=[
+{n:'Primary Years Programme',s:'PYP',a:'Ages 3–12',d:'Flexible, inquiry-based resources for young learners.',l:[['PYP resources',B+'primary/curricula/pyp/'+L],['PYP Inquiry Hub',B+'content/primary/series/ib-pyp-inquiry-hub/'+L]]},
+{n:'Middle Years Programme',s:'MYP',a:'Ages 11–16',d:'Concept-based resources that build confidence and inquiry skills.',l:[['All MYP',B+'secondary/curricula/myp/'+L],['Mathematics',B+'secondary/curricula/myp/mathematics/'+L],['Sciences',B+'secondary/curricula/myp/science/'+L],['Language Acquisition',B+'secondary/curricula/myp/language-acquisition/'+L],['Syllabus mapping',B+'secondary/curricula/myp/myp-syllabus-mapping-grids/'+L]]},
+{n:'Diploma Programme',s:'DP',a:'Ages 16–19',d:'Course books, Extended Essay guidance and IB Prepared exam practice, developed in cooperation with the IB.',l:[['All DP resources',B+'secondary/curricula/ib-diploma/'+L],['Developed with the IB',B+'secondary/curricula/ib-diploma/iboxford/'+L]]},
+{n:'Career-related Programme',s:'CP',a:'Ages 16–19',d:'Oxford co-publishes CP core resources with the IB.',l:[['About IB co-publishing','https://ibo.org/become-an-ib-school/ib-publishing/co-publishing/']]}];
+const RES=[
+['MYP','MYP Mathematics','Student books for Years 1–5 (Standard and Extended for Years 4 and 5), print and enhanced online.',B+'secondary/curricula/myp/mathematics/'+L],
+['MYP','MYP Sciences','Concept-based Biology, Chemistry, Physics, Life Sciences and Physical and Earth Sciences.',B+'secondary/curricula/myp/science/'+L],
+['MYP','MYP Language Acquisition','English (Capable and Proficient) and Spanish (Capable) course books.',B+'secondary/curricula/myp/language-acquisition/'+L],
+['PYP','PYP Inquiry Hub','Fully flexible inquiry resources for the Primary Years Programme.',B+'content/primary/series/ib-pyp-inquiry-hub/'+L],
+['DP','Course Books','Syllabus-aligned books for Diploma subjects, in print, online and blended formats.',B+'secondary/curricula/ib-diploma/'+L],
+['DP','IB Prepared','Assessment preparation and exam practice developed in cooperation with the IB.',B+'secondary/curricula/ib-diploma/'+L],
+['DP','Extended Essay','Step-by-step guidance for planning and writing the Extended Essay.',B+'secondary/curricula/ib-diploma/'+L],
+['DP','Study Guides','Linked to the Course Books to reinforce theory and key concepts.',B+'secondary/curricula/ib-diploma/'+L],
+['All','Oxford Resources for IB 2026 catalogue','Browse the full range online.','https://www.calameo.com/read/000777721bb75389843f3?authid=C4WBAdvXy3WI&region=international'],
+['All','Evaluate online','Look inside resources before choosing them.',B+'evaluate/'+L],
+['All','Professional development','Support and training for IB teachers.',B+'content/professional-development-hub/'+L]];
+const FAQ=[
+['Students Parents','What is the IB?','The International Baccalaureate offers four programmes: the Primary Years Programme (ages 3–12), the Middle Years Programme (ages 11–16), the Diploma Programme and the Career-related Programme (both ages 16–19). All emphasise inquiry, critical thinking and international-mindedness.'],
+['Students Parents','How is the Diploma Programme assessed?','Students take six subjects plus the core (Theory of Knowledge, Extended Essay and CAS). Assessment combines coursework and final exams. The maximum score is 45 points, including up to 3 for the core.'],
+['Students','What are the Diploma core components?','Theory of Knowledge explores how we know what we know, the Extended Essay is an independent research paper, and CAS covers creativity, activity and service.'],
+['Students','How can I prepare for Diploma exams?','IB Prepared offers exam practice and assessment guidance developed in cooperation with the IB, and Study Guides link directly to the Course Books.'],
+['Parents Egypt','Will my child be accepted by Egyptian universities?','The IB Diploma is recognised by universities worldwide, but admission and equivalency rules differ by university and country. Egyptian universities set their own requirements for international certificates, so check the current rules before choosing subjects.'],
+['Parents Egypt','Does the IB include Arabic?','Language study is part of the IB, and schools choose which languages they offer. Ask your school which Arabic and second-language options are available.'],
+['Parents','Which programme suits my child’s age?','Choose by age: PYP for ages 3–12, MYP for ages 11–16, and DP or CP for ages 16–19. Your child’s school decides which programmes it offers.'],
+['Parents','How can I support my child at home?','Encourage curiosity and regular study routines, ask about their projects and learner profile attributes, and talk with teachers about how they use course resources.'],
+['Parents Egypt','Where can schools and families get Oxford IB resources in Egypt?','Talk to our team at the stand, or contact your Educational Consultant for local ordering and evaluation options. (Team: add local distributor details before the event.)'],
+['Parents Students','What formats are available?','Oxford IB resources come as print books, enhanced online courses, digital licence keys and print-plus-online packs, depending on the title.'],
+['Parents','What does “developed in cooperation with the IB” mean?','Oxford has published with the IB since 2006, and many resources are co-published and aligned with IB guides. Look for the label on each title.']];
+const EL={view:document.getElementById('view'),tabs:document.getElementById('tabs'),q:document.getElementById('q')};
+let tab='home',flt='All';
+const T=[['home','Programmes'],['res','Resources'],['faq','Questions & answers'],['contact','Talk to us']];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const a=(t,u)=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`;
+function m(s){const q=EL.q.value.trim().toLowerCase();return !q||s.toLowerCase().includes(q)}
+function render(){
+EL.tabs.innerHTML=T.map(([k,n])=>`<button class="${tab===k?'on':''}" data-k="${k}">${n}</button>`).join('');
+let h='';
+if(tab==='home'){h='<h2>Choose a programme</h2><div class="grid">'+PROG.filter(p=>m(p.n+p.d+p.s)).map(p=>`<div class="card prog"><span class="tag">${p.s} · ${p.a}</span><h3>${p.n}</h3><p>${p.d}</p><div class="links">${p.l.map(x=>a(x[0],x[1])).join('')}</div></div>`).join('')+'</div>'}
+if(tab==='res'||(tab!=='faq'&&tab!=='contact'&&EL.q.value)){const r=RES.filter(x=>m(x.join(' '))&&(flt==='All'||x[0]===flt||x[0]==='All'));
+h+=`<h2>Resources</h2><div class="chips">${['All','PYP','MYP','DP'].map(c=>`<button class="chip ${flt===c?'on':''}" data-f="${c}">${c==='All'?'All programmes':c}</button>`).join('')}</div><div class="grid">`+(r.length?r.map(x=>`<div class="card"><span class="tag">${x[0]}</span><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p>${a('Open →',x[3])}</div>`).join(''):'<p class="empty">No matching resources.</p>')+'</div>'}
+if(tab==='faq'){const f=FAQ.filter(x=>m(x.join(' '))&&(flt==='All'||x[0].includes(flt)));
+h=`<h2>Questions & answers</h2><div class="chips">${[['All','All'],['Students','Students'],['Parents','Parents'],['Egypt','Egypt']].map(c=>`<button class="chip ${flt===c[0]?'on':''}" data-f="${c[0]}">${c[1]}</button>`).join('')}</div>`+(f.length?f.map(x=>`<details><summary>${esc(x[1])}</summary><p>${esc(x[2])}</p></details>`).join(''):'<p class="empty">No matching questions.</p>')+'<div class="note">Draft answers: please confirm the Egypt-specific points before the event.</div>'}
+if(tab==='contact'){h=`<h2>Talk to us</h2><div class="grid"><div class="card"><h3>Meet the team</h3><p>Ask about resources for your school, your programme or your child.</p>${a('Find your Educational Consultant',B+'international-contacts/'+L)}</div><div class="card"><h3>Look inside</h3><p>Evaluate resources online before you decide.</p>${a('Evaluate online',B+'evaluate/'+L)}</div><div class="card"><h3>Browse everything</h3><p>The Oxford Resources for IB 2026 catalogue.</p>${a('Open the catalogue',RES[8][3])}</div></div><p style="margin-top:20px"><a class="btn" href="${B}secondary/curricula/oxford-ib/${L}" target="_blank" rel="noopener">Visit Oxford Resources for IB</a></p>`}
+EL.view.innerHTML=h}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-k],[data-f]');if(!t)return;if(t.dataset.k){tab=t.dataset.k;flt='All'}else flt=t.dataset.f;render()});
+EL.q.addEventListener('input',()=>{if(EL.q.value&&tab==='home')tab='res';render()});
+render();
+</script></body></html>
